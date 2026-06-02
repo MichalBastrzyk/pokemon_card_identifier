@@ -1,0 +1,41 @@
+detector:
+  # auto = trained YOLO if weights exist, otherwise classical fallback.
+  # yolo = require trained weights.
+  # classical = no ML detector; useful for bootstrap labels.
+  mode: auto
+  weights: runs/pokemon_cards_seg/weights/best.pt
+  yolo_model: yolo26n-seg.pt
+  confidence: 0.20
+  iou: 0.50
+  max_detections: 12
+  image_size: 1024
+  use_classical_fallback: true
+
+rectifier:
+  output_height: 1024
+  padding: 0.015
+  auto_orient: true
+  save_crops: true
+  save_debug: true
+
+recognition:
+  enabled: true
+  index_dir: index
+  references_csv: refs/cards.csv
+  backend: auto
+  embedder: auto
+  top_k: 5
+  min_score: 0.0
+
+ocr:
+  enabled: false
+  languages: [en, japan]
+  collector_number_bonus: 0.12
+  name_bonus: 0.04
+
+catalog:
+  source: pokemontcg
+  language: en
+  page_size: 250
+  max_cards: null
+  api_key_env: POKEMONTCG_API_KEY

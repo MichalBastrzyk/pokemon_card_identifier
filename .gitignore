@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+runs/*
+!runs/.gitkeep
+index/*
+!index/.gitkeep
+refs/images/*
+!refs/images/.gitkeep
+data/raw/*
+!data/raw/.gitkeep
+data/output/*
+!data/output/.gitkeep
+data/mvp_output/
+data/mvp_test/

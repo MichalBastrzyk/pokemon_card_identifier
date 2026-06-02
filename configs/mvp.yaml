@@ -1,0 +1,33 @@
+# Minimalne MVP bez YOLO, OCR i rozpoznawania po katalogu.
+# Cel: znaleźć kartę klasycznym OpenCV i zapisać wyprostowany crop.
+detector:
+  mode: classical
+  max_detections: 1
+  image_size: 1024
+  use_classical_fallback: true
+
+rectifier:
+  output_height: 1024
+  padding: 0.015
+  auto_orient: true
+  save_crops: true
+  save_debug: true
+
+recognition:
+  enabled: false
+  index_dir: index
+  references_csv: refs/cards.csv
+  backend: auto
+  embedder: colorhash
+  top_k: 1
+  min_score: 0.0
+
+ocr:
+  enabled: false
+
+catalog:
+  source: pokemontcg
+  language: en
+  page_size: 250
+  max_cards: null
+  api_key_env: POKEMONTCG_API_KEY

@@ -1,0 +1,6 @@
+# Replace path with your absolute dataset path before training.
+path: ./datasets/pokemon_cards
+train: images/train
+val: images/val
+names:
+  0: pokemon_card
